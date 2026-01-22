@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Un pequeño juego 🎉</title>
+
+  <!-- Fuentes (si no hay internet, simplemente usa la default) -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Fondo fijo */
+    #background {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(120deg, #1f1c2c, #928dab);
+      background-size: 200% 200%;
+      animation: bgMove 15s ease infinite;
+      z-index: -1;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+  overflow-y: auto; /* 👈 ESTO ES CLAVE */
+}
+
+
+    .hidden {
+      display: none;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: #ff5e7e;
+      color: white;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .options {
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .options button {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Animaciones */
+    .fade-in {
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .fade-out {
+      animation: fadeOut 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-10px); }
+    }
+
+    #dolphinButton {
+      font-size: 4rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 30px;
+    }
+
+   #letterScreen {
+  background: #f5f5dc;
+  color: #333;
+  padding: 40px;
+  max-width: 650px;
+  width: 90%;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.4rem;
+  white-space: pre-wrap;
+  text-align: left;
+}
+#letterScreen {
+  animation: fadeIn 0.6s ease;
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <div id="background"></div>
+
+  <!-- INICIO -->
+  <div id="startScreen" class="screen">
+    <h1>Antes de tu regalo…</h1>
+    <p>
+      Este es un pequeño juego.<br>
+      Son <strong>20 preguntas</strong>, una por cada año.<br><br>
+      ⚠️ Reglas:<br>
+      – Solo una opción es correcta.<br>
+      – Si fallás, volvés al principio.<br>
+      – Si llegás al final… hay sorpresa.
+    </p>
+    <button onclick="startQuiz()">Empezar</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quizScreen" class="screen hidden fade-in">
+    <h1 id="questionTitle"></h1>
+    <div class="options" id="options"></div>
+  </div>
+
+  <!-- MENSAJE -->
+  <div id="messageScreen" class="screen hidden">
+    <h1>Feliz Cumpleaños 🎂</h1>
+    <p>
+      No es un regalo enorme, ni caro.<br>
+      Pero está hecho con tiempo, ganas<br>
+      y pensando para vos.<br><br>
+      Tocá el respectivo animal acuatico.
+    </p>
+    <button id="dolphinButton" onclick="openLetter()">🐬</button>
+  </div>
+
+  <!-- CARTA -->
+<div id="letterContainer" class="screen hidden">
+  <div id="letterScreen">
+
+
+
+
+    Si estás leyendo esto,
+primero: bien ahí por llegar hasta el final.
+Segundo: sí, eran 20 preguntas a propósito.
+
+Este juego no es para medir conocimientos,
+es una excusa distinta para decirte
+feliz cumpleaños
+sin caer en lo obvio.
+
+Me gusta esa dinámica tuya:
+la que juega,
+la que se prende a las pavadas,
+la que mezcla risas con momentos raros
+donde nadie sabe bien qué decir
+y después sigue todo como si nada.
+
+Con el tiempo uno aprende algo medio incómodo,
+pero necesario:
+no todo lo que se siente se elige,
+pero sí se elige qué hacer con eso,
+qué vale la pena cuidar
+y qué es mejor dejar pasar.
+
+Ojalá este año venga con más claridad para vos,
+con decisiones que te hagan bien,
+y con la tranquilidad de saber
+que no todo lo intenso es bueno
+ni todo lo tranquilo es aburrido.
+
+Gracias por estar,
+por sumar liviandad,
+y por ser parte de esas anécdotas
+que quedan entre quienes las vivieron.
+
+Feliz cumpleaños, Delfi 🎂
+
+  </div>
+  </div>
+  <script>
+    const questions = [
+      { q: "Cuantas veces se cayo salvador en ushuaia?", o: ["A :pocas", "B: Perdi la cuenta", "C: Ninguna"], c: 1 },
+      { q: "Que manga o anime le encanta a delf?", o: ["A: Haikyu", "B: Naruto", "C: DBZ"], c: 0 },
+      { q: "De los siguientes que dulce recibias seguido de mi parte?", o: ["Alfajor", "TNT", "Block"], c: 1 },
+      { q: "Como se llama la perra de la prima de salva", o: ["A: Isa", "B: Kitty", "C: Jonathan"], c: 1 },
+      { q: "Que flores prefiere delfina", o: ["A: Rosas", "B: Orquidea", "C: Tulipanes"], c: 2 },
+      { q: "Artista favorito de delfina?", o: ["A: Taylor", "B: Benito", "C: Duki"], c: 0 },
+      { q: "Artista que nadie espera que escuches y es de tus favoritos", o: ["A: Taylor", "B: Sabrina ", "C: Canserbero"], c: 2 },
+      { q: "Como se llama tu perro?", o: ["A:Thor", "B: Aquiles", "C: Zeus"], c: 0 },
+      { q: "¿Qué planeta tiene el día más largo?", o: ["A: Marte", "B: Venus", "C: Júpiter"], c: 2 },
+      { q: "Cuando alguien te confunde pero dice que te quiere:", o: ["A: Lo justificás ", "B: Escuchás lo que hace, no lo que dice", "C: Le das más tiempo"], c: 1 },
+      { q: "¿Qué objeto siempre desaparece primero en una casa?", o: ["A:Medias", "B: Lapiceras", "C:Cargadores"], c: 0 },
+      { q: "Placer culposo de delfi", o: ["A: Dormir mucho", "B: Trasnocharse", "C: Comer comida chatarra"], c: 0 },
+      { q: "¿Qué animal duerme más horas al día?", o: ["A: Gato", "B: Koala", "C: Perezoso"], c: 1 },
+      { q: "Equipo local al que apoyas", o: ["A: River", "B: Boca ", "C: Chacarita"], c: 1 },
+      { q: "¿Por qué bostezamos?", o: ["A: Para regular el cerebro", "B: Por aburrimiento", "C:Por sueño"], c: 0 },
+      { q: "¿Cómo “duermen” los delfines sin ahogarse?", o: ["A: Duermen poco tiempo", "B: Duermen flotando", "C:Duermen con medio cerebro activo"], c: 2 },
+      { q: "Donde mordio la boluda de delfi a salvador", o: ["A: Brazos", "B: Cuello", "C: Espalda"], c: 0 },
+      { q: "Quien crees que sabe de esto", o: ["A: todos", "B: nadie", "C: madeleine"], c: 1 },
+      { q: "Si llegaste hasta acá, lo más probable es que…", o: ["A: Quieras ver qué más inventé ", "B: te reíste sola en al menos una", "C: Ambas"], c: 2 },
+      { q: "Ultima pregunta es si esto me salva de no poder estar presente hoy", o: ["A: Si, Gil", "B: No, tienes que estar", "C: Me da igual"], c: 0 }
+    ];
+
+    let current = 0;
+
+    function startQuiz() {
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const quiz = document.getElementById('quizScreen');
+      quiz.classList.remove('fade-in');
+      void quiz.offsetWidth;
+      quiz.classList.add('fade-in');
+
+      const q = questions[current];
+      document.getElementById('questionTitle').textContent = q.q;
+
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = "";
+
+      q.o.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(i);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(index) {
+      if (index === questions[current].c) {
+        current++;
+        if (current < questions.length) {
+          showQuestion();
+        } else {
+          document.getElementById('quizScreen').classList.add('hidden');
+          document.getElementById('messageScreen').classList.remove('hidden');
+        }
+      } else {
+        current = 0;
+        showQuestion();
+      }
+    }
+
+function openLetter() {
+  document.getElementById('messageScreen').classList.add('hidden');
+  document.getElementById('letterContainer').classList.remove('hidden');
+}
+
+  </script>
+
+</body>
+</html>
